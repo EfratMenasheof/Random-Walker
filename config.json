@@ -1,0 +1,18 @@
+{
+    "walker_type": 2,
+    "num_of_steps": 1000,
+    "slow_by": 1,
+    "obstacles_and_steps": {},
+    "gates_and_steps": {},
+    "slower": [],
+    "biased_walker": {
+        "R": 1,
+        "L": 1,
+        "U": 1,
+        "D": 1,
+        "C": 1
+    },
+    "center_prob": 0,
+    "step": 30.0,
+    "num_of_iterations": 1000
+}

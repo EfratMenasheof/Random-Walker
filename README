@@ -1,0 +1,119 @@
+Random Walker Simulation & Analysis Suite
+A comprehensive Python-based simulation tool for visualizing, configuring, and analyzing stochastic processes (Random Walks) in a customized 2D environment.
+
+Overview
+This project simulates the movement of "Walkers" in a two-dimensional space under various constraints and probabilistic rules. It features a modular architecture that separates configuration, simulation logic, real-time visualization, and statistical post-processing.
+
+The application allows users to define complex environments including obstacles, teleportation gates, and friction zones (slower areas), providing a robust platform for studying random motion behaviors.
+
+Key Features
+1. Advanced Configuration (GUI)
+
+A user-friendly interface built with Tkinter to set up simulation parameters without touching code.
+
+Movement Archetypes:
+
+Random 360°: Uniform angular distribution.
+
+Variable Step: Random step sizes (0.5x to 1.5x).
+
+Grid Walk: 4-way movement (Up, Down, Left, Right).
+
+Biased Walker: Custom probability weights for each direction + center bias.
+
+Environment Design:
+
+Obstacles (Red): Impassable zones that block movement.
+
+Gates (Blue): Teleportation mechanisms (Wormholes) that transport the walker from an entry radius to an exit coordinate.
+
+Slower Zones (Grey): Areas with high friction where step size is reduced by a configured factor.
+
+Global Rules: Set step count, total iterations, and "Return to Center" probability.
+
+2. Core Simulation Engine (walker.py)
+
+Object-Oriented Design: Encapsulated Walker class handling state, history, and environment interaction.
+
+Collision Detection: Euclidean geometry calculations for circular gates/zones and rectangular obstacles.
+
+Data Collection: Tracks metrics per step, including distance from origin, axis crossings, and Cartesian coordinates.
+
+3. Real-Time Visualization (walker_gui.py)
+
+Live Animation: Watch the walker navigate the environment step-by-step.
+
+Dynamic Controls: Adjust simulation speed on the fly.
+
+Visual Feedback: distinct rendering for the path (blue line), obstacles, gates, and slow zones.
+
+4. Statistical Analysis & Plotting (plots_gui.py)
+
+After the simulation concludes, the system aggregates data from thousands of iterations to generate insights using Matplotlib:
+
+Heatmaps/Histograms: Distribution of steps required to reach specific distances.
+
+Trend Lines: Average distance from start/X-axis/Y-axis over time.
+
+Export: Ability to save generated plots as high-resolution images.
+
+
+
+Tech Stack & Libraries
+Language: Python 3.x
+
+GUI Framework: Tkinter (Custom Dialogs, Canvas rendering, Event handling)
+
+Scientific Computing: NumPy (Vectorized data storage and mean calculations)
+
+Visualization: Matplotlib (Statistical plotting)
+
+Concurrency: threading and subprocess for non-blocking GUI execution.
+
+Data Serialization: JSON for configuration persistence.
+
+Project Structure
+Plaintext
+├── main.py              # Entry point. Launches the Configuration GUI.
+├── config.json          # Stores user-defined simulation parameters.
+├── walker.py            # Core logic: Movement algorithms and collision detection.
+├── simulation.py        # Batch processing engine for running N iterations.
+├── walker_gui.py        # Real-time visualizer of a single walker run.
+├── plots_gui.py         # Matplotlib dashboard for post-simulation analysis.
+├── Config_gui.py        # Main configuration dashboard.
+├── bias_dialog.py       # Input dialog for Biased Walker probabilities.
+├── Gate_dialog.py       # Input dialog for defining Teleportation Gates.
+├── Obstcle_dialog.py    # Input dialog for defining Obstacles.
+├── Slow_dialog.py       # Input dialog for defining Friction Zones.
+└── requirements.txt     # Python dependencies.
+
+
+How to Run
+Install Dependencies:
+Ensure you have Python installed, then run:
+
+Bash
+pip install -r requirements.txt
+Start the Application:
+Execute the main script to open the configuration window:
+
+Bash
+python main.py
+Workflow:
+
+Configure: Select walker type, number of steps, and add environment elements (Gates/Obstacles) via the GUI. Click "Finish".
+
+Visualize: The walker_gui window will launch automatically, showing the walker in real-time.
+
+Analyze: Upon closing the visualization (or when it finishes), the plots_gui will open to display statistical averages and histograms of the run.
+
+Sample Metrics Calculated
+The simulation analyzes the following over 
+N
+ iterations:
+
+avg_distance_from_start: How far the walker gets from the origin on average.
+
+avg_crossed_y: Frequency of crossing the Y-axis.
+
+num_of_steps_to_pass_10: Efficiency metric measuring how quickly the walker escapes a 10-unit radius.
